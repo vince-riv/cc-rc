@@ -12,6 +12,6 @@ curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
 helm version
 
 # renovate: datasource=github-releases depName=norwoodj/helm-docs
-HELM_DOCS_VERSION=v1.14.2
+HELM_DOCS_VERSION=v1.15.1
 GOBIN=/usr/local/bin go install github.com/norwoodj/helm-docs/cmd/helm-docs@${HELM_DOCS_VERSION}
 rm -rf /root/go /root/.cache/go-build
