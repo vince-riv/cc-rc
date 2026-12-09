@@ -12,7 +12,7 @@ set -euo pipefail
 # renovate: datasource=node-version depName=node-22
 NODE22_VERSION=22.23.5
 # renovate: datasource=node-version depName=node-24
-NODE24_VERSION=24.22.2
+NODE24_VERSION=24.23.0
 # renovate: datasource=node-version depName=node-26
 NODE26_VERSION=26.13.0
 
