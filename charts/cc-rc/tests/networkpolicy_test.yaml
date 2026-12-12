@@ -86,6 +86,20 @@ tests:
           path: spec.egress[2].ports[0].port
           value: 443
 
+  - it: omits only the IPv6 CIDR when networkPolicy.ipv6 is false
+    set:
+      networkPolicy.ipv6: false
+    asserts:
+      - equal:
+          path: spec.egress[2]
+          value:
+            to:
+              - ipBlock:
+                  cidr: 160.79.104.0/23
+            ports:
+              - protocol: TCP
+                port: 443
+
   - it: has exactly 3 egress rules (DNS, squid, Anthropic) - no separate rule for git+ssh, which tunnels through squid
     asserts:
       - lengthEqual:

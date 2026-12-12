@@ -550,6 +550,10 @@ networkPolicy:
           port: 5432
 ```
 
+On clusters without IPv6, set `networkPolicy.ipv6: false`. This drops the IPv6 CIDR from
+the built-in rules, which k3s otherwise logs a warning about ("Ignoring IPv6 dest IP
+blocks"). Your own `extraEgress` rules are not filtered.
+
 Squid's access/cache logs go to `kubectl logs`/`stern` on the squid `Deployment` pod —
 `squid.conf` sends them to `/dev/stdout`, and `PEBBLE_VERBOSE=1` makes the base image's
 Pebble entrypoint relay that to its own stdout (otherwise it's only visible via

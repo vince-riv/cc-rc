@@ -501,6 +501,11 @@ networkPolicy:
     podSelector:
       k8s-app: kube-dns
     port: 53
+  # -- Include IPv6 CIDRs in the built-in egress rules (currently Anthropic's IPv6
+  # range). Set to false on clusters without IPv6, where some network policy
+  # controllers (e.g. k3s's) log a warning for each IPv6 block they ignore. Does not
+  # filter extraEgress.
+  ipv6: true
   # -- Advanced: extra NetworkPolicy egress rules for agent pods, appended verbatim
   # after the built-in DNS/squid/Anthropic rules. Each item is a standard
   # `networking.k8s.io/v1` egress rule (`to`/`ports`) and is not validated by the
