@@ -20,6 +20,10 @@
     {
       "matchDepNames": ["node-26"],
       "allowedVersions": "/^v?26\\./"
+    },
+    {
+      "matchDepNames": ["helm/helm"],
+      "allowedVersions": "/^v?4\\./"
     }
   ],
   "customManagers": [
