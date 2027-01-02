@@ -61,7 +61,7 @@ jobs:
       # pushed directly even from a workflow. Open/update a PR instead.
       - name: Open PR with regenerated docs
         if: github.event_name == 'push'
-        uses: peter-evans/create-pull-request@9f65713476493cc4f5e5936bffc153e912e103d6 # v8
+        uses: peter-evans/create-pull-request@ed93a59139395e0bda6bede05b747788823fdab4 # v8
         with:
           commit-message: "docs: regenerate Helm chart README via helm-docs"
           title: "docs: regenerate Helm chart README via helm-docs"
