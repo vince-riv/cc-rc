@@ -23,6 +23,8 @@ env:
   CHART_NAME: cc-rc
   # renovate: datasource=github-releases depName=helm/helm
   HELM_VERSION: v4.3.3
+  # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
+  HELM_UNITTEST_VERSION: v1.3.0
 
 permissions:
   contents: write
@@ -84,8 +86,6 @@ jobs:
         # v4's plugin verification: https://github.com/helm-unittest/helm-unittest/issues/777
         run: |
           set -euo pipefail
-          # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
-          HELM_UNITTEST_VERSION=v1.3.0
           helm plugin install https://github.com/helm-unittest/helm-unittest \
             --version "${HELM_UNITTEST_VERSION}" --verify=false
 

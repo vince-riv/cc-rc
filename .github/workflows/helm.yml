@@ -18,8 +18,14 @@ permissions:
   pull-requests: write
 
 env:
+  # Tool versions are pinned, not looked up: unauthenticated GitHub API calls
+  # from shared runners can hit the rate limit and fail with a 403.
   # renovate: datasource=github-releases depName=helm/helm
   HELM_VERSION: v4.3.3
+  # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
+  HELM_UNITTEST_VERSION: v1.3.0
+  # renovate: datasource=github-releases depName=norwoodj/helm-docs
+  HELM_DOCS_VERSION: v1.16.1
 
 jobs:
   helm:
@@ -39,8 +45,6 @@ jobs:
         # v4's plugin verification: https://github.com/helm-unittest/helm-unittest/issues/777
         run: |
           set -euo pipefail
-          # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
-          HELM_UNITTEST_VERSION=v1.3.0
           helm plugin install https://github.com/helm-unittest/helm-unittest \
             --version "${HELM_UNITTEST_VERSION}" --verify=false
 
@@ -61,10 +65,6 @@ jobs:
       - name: Install helm-docs
         run: |
           set -euo pipefail
-          # Pinned, not looked up: unauthenticated GitHub API calls from
-          # shared runners can hit the rate limit and fail with a 403.
-          # renovate: datasource=github-releases depName=norwoodj/helm-docs
-          HELM_DOCS_VERSION=v1.16.1
           curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 -o /tmp/helm-docs.tar.gz \
             "https://github.com/norwoodj/helm-docs/releases/download/${HELM_DOCS_VERSION}/helm-docs_${HELM_DOCS_VERSION#v}_Linux_x86_64.tar.gz"
           tar -xzf /tmp/helm-docs.tar.gz helm-docs
