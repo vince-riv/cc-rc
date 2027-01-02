@@ -21,6 +21,8 @@ on:
 env:
   CHART_DIR: charts/cc-rc
   CHART_NAME: cc-rc
+  # renovate: datasource=github-releases depName=helm/helm
+  HELM_VERSION: v4.3.3
 
 permissions:
   contents: write
@@ -74,11 +76,18 @@ jobs:
 
       - name: Set up Helm
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5
+        with:
+          version: ${{ env.HELM_VERSION }}
 
       - name: Install helm-unittest plugin
         # --verify=false works around helm-unittest not yet supporting Helm
         # v4's plugin verification: https://github.com/helm-unittest/helm-unittest/issues/777
-        run: helm plugin install https://github.com/helm-unittest/helm-unittest --verify=false
+        run: |
+          set -euo pipefail
+          # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
+          HELM_UNITTEST_VERSION=v1.3.0
+          helm plugin install https://github.com/helm-unittest/helm-unittest \
+            --version "${HELM_UNITTEST_VERSION}" --verify=false
 
       - name: helm lint
         run: helm lint "$CHART_DIR"

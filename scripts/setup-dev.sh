@@ -14,7 +14,10 @@ install -m 755 /opt/build-scripts/rescue-sessions.sh "$HOME/.local/bin/rescue-se
 
 # helm unittest plugin. --verify=false: no published provenance.
 # https://github.com/helm-unittest/helm-unittest/issues/777
-helm plugin install https://github.com/helm-unittest/helm-unittest --verify=false
+# renovate: datasource=github-releases depName=helm-unittest/helm-unittest
+HELM_UNITTEST_VERSION=v1.3.0
+helm plugin install https://github.com/helm-unittest/helm-unittest \
+    --version "${HELM_UNITTEST_VERSION}" --verify=false
 helm plugin list
 
 # Claude Code config: output style, telemetry off, workspace permissions,
