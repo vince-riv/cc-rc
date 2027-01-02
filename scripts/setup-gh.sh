@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GitHub CLI: fetch the latest release binary straight from GitHub instead
-# of Ubuntu's apt package, which trails upstream by a wide margin.
+# GitHub CLI: fetch the release binary straight from GitHub instead of
+# Ubuntu's apt package, which trails upstream by a wide margin.
+# renovate: datasource=github-releases depName=cli/cli
+GH_CLI_VERSION=v2.108.0
 arch="$(dpkg --print-architecture)"
-version="$(curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
-    https://api.github.com/repos/cli/cli/releases/latest \
-    | grep -oP '"tag_name":\s*"v\K[^"]+')"
+version="${GH_CLI_VERSION#v}"
 tarball="gh_${version}_linux_${arch}.tar.gz"
 curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 -o "/tmp/${tarball}" \
     "https://github.com/cli/cli/releases/download/v${version}/${tarball}"

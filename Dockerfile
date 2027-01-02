@@ -94,12 +94,12 @@ RUN --mount=type=bind,source=scripts/setup-argocd.sh,target=/opt/build-scripts/s
     --mount=type=tmpfs,target=/tmp \
     bash /opt/build-scripts/setup-argocd.sh
 
-# GitHub CLI, latest release straight from GitHub (Ubuntu's apt package trails).
+# GitHub CLI, pinned release straight from GitHub (Ubuntu's apt package trails).
 RUN --mount=type=bind,source=scripts/setup-gh.sh,target=/opt/build-scripts/setup-gh.sh \
     --mount=type=tmpfs,target=/tmp \
     bash /opt/build-scripts/setup-gh.sh
 
-# GitLab CLI, latest release straight from GitLab (not in Ubuntu's apt repos).
+# GitLab CLI, pinned release straight from GitLab (not in Ubuntu's apt repos).
 RUN --mount=type=bind,source=scripts/setup-glab.sh,target=/opt/build-scripts/setup-glab.sh \
     --mount=type=tmpfs,target=/tmp \
     bash /opt/build-scripts/setup-glab.sh

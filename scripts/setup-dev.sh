@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# renovate: datasource=github-releases depName=helm-unittest/helm-unittest
+HELM_UNITTEST_VERSION=v1.3.0
+# renovate: datasource=github-releases depName=nvm-sh/nvm
+NVM_VERSION=v0.42.0
+
 # Claude Code: native installer, lands in ~/.local/bin. Auto-updates are off
 # (DISABLE_AUTOUPDATER=1, set in the Dockerfile) - this image is rebuilt
 # regularly, so the version installed here is what runs.
@@ -14,7 +19,8 @@ install -m 755 /opt/build-scripts/rescue-sessions.sh "$HOME/.local/bin/rescue-se
 
 # helm unittest plugin. --verify=false: no published provenance.
 # https://github.com/helm-unittest/helm-unittest/issues/777
-helm plugin install https://github.com/helm-unittest/helm-unittest --verify=false
+helm plugin install https://github.com/helm-unittest/helm-unittest \
+    --version "${HELM_UNITTEST_VERSION}" --verify=false
 helm plugin list
 
 # Claude Code config: output style, telemetry off, workspace permissions,
@@ -61,8 +67,6 @@ EOF
 # directory "registers" them with nvm without a second download/extract,
 # which is what used to make ~/.nvm hundreds of MB bigger than it needed
 # to be.
-# renovate: datasource=github-releases depName=nvm-sh/nvm
-NVM_VERSION=v0.42.0
 curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
     "https://raw.githubusercontent.com/nvm-sh/nvm/${NVM_VERSION}/install.sh" | bash
 \. "$HOME/.nvm/nvm.sh"

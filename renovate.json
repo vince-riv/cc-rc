@@ -30,10 +30,11 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/(^|/)scripts/.*\\.sh$/"
+        "/(^|/)scripts/.*\\.sh$/",
+        "/^\\.github/workflows/.*\\.ya?ml$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\S+_VERSION=(?<currentValue>\\S+)"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\S+_VERSION(?:=|:\\s*)(?<currentValue>\\S+)"
       ]
     }
   ]
